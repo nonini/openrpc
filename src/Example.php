@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -20,17 +20,17 @@ class Example implements JsonSerializable
     use SimpleJsonSerializer;
 
     /** @var string|null Name for the example pairing */
-    public $name;
+    public ?string $name = null;
 
     /** @var string|null A verbose explanation of the example pairing */
-    public $summary;
+    public ?string $summary = null;
 
     /** @var string|null Short description for the example pairing */
-    public $description;
+    public ?string $description = null;
 
-    /** @var <Example|Reference>[] Example parameters */
-    public $params;
+    /** @var array<Example|Reference> Example parameters */
+    public array $params = [];
 
-    /** @var Example|Reference Example result */
-    public $result;
+    /** @var Example|Reference|null Example result */
+    public $result = null;
 }

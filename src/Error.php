@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -18,18 +18,14 @@ class Error implements JsonSerializable
      * MUST be an integer. The error codes from and including -32768 to -32000
      * are reserved for pre-defined errors. These pre-defined errors SHOULD be
      * assumed to be returned from any JSON-RPC api.
-     *
-     * @var int
      */
-    public $code;
+    public int $code;
 
     /**
      * REQUIRED. A String providing a short description of the error. The
      * message SHOULD be limited to a concise single sentence.
-     *
-     * @var string
      */
-    public $message;
+    public string $message;
 
     /**
      * A Primitive or Structured value that contains additional information
@@ -41,11 +37,9 @@ class Error implements JsonSerializable
     public $data;
 
     /**
-     * @param int $code
-     * @param string $message
      * @param mixed|null $data
      */
-    public function __construct($code, $message, $data = null)
+    public function __construct(int $code, string $message, $data = null)
     {
         $this->code = $code;
         $this->message = $message;

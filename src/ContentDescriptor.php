@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -17,32 +17,24 @@ class ContentDescriptor implements JsonSerializable
      * REQUIRED. Name of the content that is being described. If the content
      * described is a method parameter assignable by-name, this field SHALL
      * define the parameter’s key (ie name).
-     *
-     * @var string
      */
-    public $name;
+    public string $name;
 
     /**
      * A short summary of the content that is being described.
-     *
-     * @var string|null
      */
-    public $summary;
+    public ?string $summary;
 
     /**
      * A verbose explanation of the content descriptor behavior. GitHub Flavored
      * Markdown syntax MAY be used for rich text representation.
-     *
-     * @var string|null
      */
-    public $description;
+    public ?string $description = null;
 
     /**
      * Determines if the content is a required field. Default value is false.
-     *
-     * @var boolean|null
      */
-    public $required;
+    public ?bool $required = null;
 
     /**
      * REQUIRED. Schema that describes the content.
@@ -60,12 +52,13 @@ class ContentDescriptor implements JsonSerializable
     /**
      * Specifies that the content is deprecated and SHOULD be transitioned out
      * of usage. Default value is false.
-     *
-     * @var boolean|null
      */
-    public $deprecated;
+    public ?bool $deprecated = null;
 
-    public function __construct($name, $schema)
+    /**
+     * @param SchemaObject $schema
+     */
+    public function __construct(string $name, $schema)
     {
         $this->name = $name;
         $this->schema = $schema;

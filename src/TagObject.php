@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -14,34 +14,26 @@ class TagObject implements JsonSerializable
 
     /**
      * REQUIRED. The name of the tag.
-     *
-     * @var string
      */
-    public $name;
+    public string $name;
 
     /**
      * A short summary of the tag.
-     *
-     * @var string|null
      */
-    public $summary;
+    public ?string $summary;
 
     /**
      * A verbose explanation for the tag. GitHub Flavored Markdown syntax MAY
      * be used for rich text representation.
-     *
-     * @var string|null
      */
-    public $description;
+    public ?string $description;
 
     /**
      * Additional external documentation for this tag.
-     *
-     * @var ExternalDocumentation
      */
-    public $externalDocs;
+    public ?ExternalDocumentation $externalDocs = null;
 
-    public function __construct($name)
+    public function __construct(string $name)
     {
         $this->name = $name;
     }

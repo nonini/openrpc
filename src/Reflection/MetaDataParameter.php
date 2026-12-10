@@ -1,45 +1,31 @@
 <?php
 
-namespace gipfl\OpenRpc\Reflection;
+namespace nonini\OpenRpc\Reflection;
 
 class MetaDataParameter
 {
-    /** @var string */
-    public $name;
+    public string $name;
+    public string $type;
+    public ?string $description;
 
-    /** @var string */
-    public $type;
-
-    /** @var string */
-    public $description;
-
-    public function __construct($name, $type, $description = null)
+    public function __construct(string $name, string $type, ?string $description = null)
     {
         $this->name = $name;
         $this->type = $type;
         $this->description = $description;
     }
 
-    /**
-     * @return string
-     */
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
-    public function getType()
+    public function getType(): string
     {
         return $this->type;
     }
 
-    /**
-     * @return string
-     */
-    public function getDescription()
+    public function getDescription(): ?string
     {
         return $this->description;
     }

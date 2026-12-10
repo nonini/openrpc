@@ -1,19 +1,23 @@
 <?php
 
-namespace gipfl\OpenRpc\Reflection;
+namespace nonini\OpenRpc\Reflection;
+
+use RuntimeException;
 
 class TypeDescriptionTag extends Tag
 {
-    public $dataType;
+    public ?string $dataType = null;
+    public ?string $description = null;
 
-    public $description;
-
-    protected function parseTagValue($value)
+    protected function parseTagValue(string $tagValue): void
     {
-        if (empty($value)) {
+        if (empty($tagValue)) {
             return;
         }
-        $parts = preg_split('/(\s+)/us', trim($value), 2, PREG_SPLIT_DELIM_CAPTURE);
+        $parts = preg_split('/(\s+)/u', trim($tagValue), 2, PREG_SPLIT_DELIM_CAPTURE);
+        if ($parts === false) {
+            throw new RuntimeException("Invalid tagValue: $tagValue");
+        }
 
         $this->dataType = array_shift($parts);
         array_shift($parts);

@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -23,34 +23,26 @@ class Link implements JsonSerializable
 
     /**
      * REQUIRED. Canonical name of the link.
-     *
-     * @var string
      */
-    public $name;
+    public string $name;
 
     /**
      * Short description for the link.
-     *
-     * @var string|null
      */
-    public $summary;
+    public ?string $summary = null;
 
     /**
      * A description of the link. GitHub Flavored Markdown syntax MAY be used
      * for rich text representation.
-     *
-     * @var string|null
      */
-    public $description;
+    public ?string $description = null;
 
     /**
      * The name of an existing, resolvable OpenRPC method, as defined with a
      * unique method. This field MUST resolve to a unique Method Object. As
      * opposed to Open Api, Relative method values ARE NOT permitted.
-     *
-     * @var string|null
      */
-    public $method;
+    public ?string $method = null;
 
     /**
      * A map representing parameters to pass to a method as specified with
@@ -70,21 +62,16 @@ class Link implements JsonSerializable
      * the capability to make a successful call to that link, is guaranteed
      * solely by the existence of a relationship.
      *
-     * @var array Map[string, Any | RuntimeExpression]
+     * @var array<string, mixed|\RuntimeException>
      */
-    public $params;
+    public array $params = [];
 
     /**
      * A server object to be used by the target method.
-     *
-     * @var Server|null
      */
-    public $server;
+    public ?Server $server = null;
 
-    /**
-     * @param string $name
-     */
-    public function __construct($name)
+    public function __construct(string $name)
     {
         $this->name = $name;
     }

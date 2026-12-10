@@ -1,36 +1,29 @@
 <?php
 
-namespace gipfl\OpenRpc\Reflection;
+namespace nonini\OpenRpc\Reflection;
 
 use InvalidArgumentException;
 
 class MetaDataMethod
 {
-    /** @var string */
-    public $name;
+    public string $name;
 
     /** @var string Either 'request' or 'notification' */
-    public $requestType;
-
-    /** @var string */
-    public $resultType;
+    public string $requestType;
+    public ?string $title = null;
+    public string $description;
+    public ?string $resultType;
 
     /** @var MetaDataParameter[] */
-    public $parameters = [];
+    public array $parameters = [];
 
-    /** @var string */
-    public $title;
-
-    /** @var string */
-    public $description;
-
-    public function __construct($name, $requestType)
+    public function __construct(string $name, string $requestType)
     {
         $this->name = $name;
         $this->requestType = $requestType;
     }
 
-    public function addParsed(MethodCommentParser $parser)
+    public function addParsed(MethodCommentParser $parser): self
     {
         $this->resultType = $parser->getResultType();
         $this->parameters = $parser->getParams();
@@ -40,47 +33,31 @@ class MetaDataMethod
         return $this;
     }
 
-    /**
-     * @param MetaDataParameter $parameter
-     */
-    public function addParameter(MetaDataParameter $parameter)
+    public function addParameter(MetaDataParameter $parameter): void
     {
         $this->parameters[$parameter->getName()] = $parameter;
     }
 
-    /**
-     * @param $name
-     * @return MetaDataParameter
-     */
-    public function getParameter($name)
+    public function getParameter(string $name): MetaDataParameter
     {
         if (isset($this->parameters[$name])) {
             return $this->parameters[$name];
         }
 
-        throw new InvalidArgumentException("There is no '$name' parameter" . print_r($this->parameters, 1));
+        throw new InvalidArgumentException("There is no '$name' parameter" . print_r($this->parameters, true));
     }
 
-    /**
-     * @return string
-     */
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
-    public function getRequestType()
+    public function getRequestType(): string
     {
         return $this->requestType;
     }
 
-    /**
-     * @return string
-     */
-    public function getResultType()
+    public function getResultType(): string
     {
         return $this->resultType ?: 'void';
     }
@@ -88,23 +65,17 @@ class MetaDataMethod
     /**
      * @return MetaDataParameter[]
      */
-    public function getParameters()
+    public function getParameters(): array
     {
         return $this->parameters;
     }
 
-    /**
-     * @return string
-     */
-    public function getTitle()
+    public function getTitle(): ?string
     {
         return $this->title;
     }
 
-    /**
-     * @return string
-     */
-    public function getDescription()
+    public function getDescription(): string
     {
         return $this->description;
     }

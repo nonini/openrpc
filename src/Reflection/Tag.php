@@ -1,23 +1,20 @@
 <?php
 
-namespace gipfl\OpenRpc\Reflection;
+namespace nonini\OpenRpc\Reflection;
 
 class Tag
 {
-    /** @var string */
-    public $tagType;
+    public string $tagType;
+    public string $tagValue;
 
-    /** @var string */
-    public $tagValue;
-
-    public function __construct($tagType, $tagValue)
+    public function __construct(string $tagType, string $tagValue)
     {
         $this->tagType = $tagType;
         $this->setTagValue($tagValue);
         $this->parseTagValue(trim($tagValue));
     }
 
-    public function setTagValue($value)
+    public function setTagValue(string $value): self
     {
         $this->tagValue = $value;
 
@@ -28,10 +25,8 @@ class Tag
      * Parse Tag value into Tag-specific properties
      *
      * Override this method for specific tag types
-     *
-     * @param $tagValue
      */
-    protected function parseTagValue($tagValue)
+    protected function parseTagValue(string $tagValue): void
     {
     }
 }

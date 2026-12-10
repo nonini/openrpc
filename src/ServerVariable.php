@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -16,30 +16,23 @@ class ServerVariable implements JsonSerializable
      * if an alternate value is not supplied. Note this behavior is different
      * than the Schema Object’s treatment of default values, because in those
      * cases parameter values are optional.
-     *
-     * @var string
      */
-    public $default;
+    public string $default;
 
     /**
      * An optional description for the server variable. GitHub Flavored Markdown
      * syntax MAY be used for rich text representation.
-     *
-     * @var string|null
      */
-    public $description;
+    public ?string $description = null;
 
     /**
      * An enumeration of string values to be used if the substitution options are from a limited set.
      *
      * @var string[]
      */
-    public $enum;
+    public ?array $enum = null;
 
-    /**
-     * @param string $default
-     */
-    public function __construct($default)
+    public function __construct(string $default)
     {
         $this->default = $default;
     }

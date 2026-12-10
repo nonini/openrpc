@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -13,42 +13,34 @@ class Method implements JsonSerializable
     use SimpleJsonSerializer;
 
     /**
-     * REQUIRED. The cannonical name for the method. The name MUST be unique
+     * REQUIRED. The canonical name for the method. The name MUST be unique
      * within the methods array.
-     *
-     * @var string
      */
-    public $name;
+    public string $name;
 
     /**
      * A list of tags for API documentation control. Tags can be used for
      * logical grouping of methods by resources or any other qualifier.
      *
-     * @var TagObject[]|Reference[]
+     * @var array<TagObject|Reference>|null
      */
-    public $tags;
+    public ?array $tags = null;
 
     /**
      * A short summary of what the method does
-     *
-     * @var string|null
      */
-    public $summary;
+    public ?string $summary = null;
 
     /**
      * A verbose explanation of the method behavior. GitHub Flavored Markdown
      * syntax MAY be used for rich text representation.
-     *
-     * @var string|null
      */
-    public $description;
+    public ?string $description;
 
     /**
      * Additional external documentation for this method
-     *
-     * @var ExternalDocumentation
      */
-    public $externalDocs;
+    public ?ExternalDocumentation $externalDocs = null;
 
     /**
      * REQUIRED. A list of parameters that are applicable for this method. The
@@ -58,9 +50,9 @@ class Method implements JsonSerializable
      * (content descriptor objects with “required”: false) MUST be positioned
      * after all required params in the list.
      *
-     * @var <ContentDescriptor|Reference>[]
+     * @var array<ContentDescriptor|Reference>
      */
-    public $params;
+    public array $params = [];
 
     /**
      * REQUIRED. The description of the result returned by the method. It MUST
@@ -73,34 +65,32 @@ class Method implements JsonSerializable
     /**
      * Declares this method to be deprecated. Consumers SHOULD refrain from
      * usage of the declared method. Default value is false.
-     *
-     * @var boolean
      */
-    public $deprecated;
+    public ?bool $deprecated = null;
 
     /**
      * An alternative servers array to service this method. If an alternative
      * servers array is specified at the Root level, it will be overridden by
      * this value.
      *
-     * @var Server[]
+     * @var Server[]|null
      */
-    public $servers;
+    public ?array $servers = null;
 
     /**
      * A list of custom application defined errors that MAY be returned. The
      * Errors MUST have unique error codes.
      *
-     * @var <Error|Reference>[]
+     * @var array<Error|Reference>|null
      */
-    public $errors;
+    public ?array $errors = null;
 
     /**
      * A list of possible links from this method call
      *
-     * @var <Link|Reference>[]
+     * @var array<Link|Reference>|null
      */
-    public $links;
+    public ?array $links = null;
 
     /**
      * The expected format of the parameters. As per the JSON-RPC 2.0 specification,
@@ -113,20 +103,17 @@ class Method implements JsonSerializable
      *
      * @var string "by-name" | "by-position" | "either"
      */
-    public $paramStructure;
+    public string $paramStructure;
 
     /**
      * Array of Example Pairing Object where each example includes a valid
      * params-to-result Content Descriptor pairing.
      *
-     * @var ExamplePairing []
+     * @var ExamplePairing[]|null
      */
-    public $examples;
+    public ?array $examples = null;
 
-    /**
-     * @param $name
-     */
-    public function __construct($name)
+    public function __construct(string $name)
     {
         $this->name = $name;
     }

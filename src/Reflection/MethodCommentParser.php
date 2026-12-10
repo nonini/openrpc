@@ -1,6 +1,8 @@
 <?php
 
-namespace gipfl\OpenRpc\Reflection;
+namespace nonini\OpenRpc\Reflection;
+
+use RuntimeException;
 
 use function explode;
 use function implode;
@@ -11,22 +13,18 @@ use function trim;
 
 class MethodCommentParser
 {
-    const REGEXP_START_OF_COMMENT   = '~^\s*/\*\*\n~s';
-    const REGEXP_COMMENT_LINE_START = '~^\s*\*\s?~';
-    const REGEXP_END_OF_COMMENT     = '~\n\s*\*/\s*~s';
-    const REGEXP_TAG_TYPE_VALUE     = '/^@([A-z0-9]+)\s+(.+?)$/';
+    private const REGEXP_START_OF_COMMENT   = '~^\s*/\*\*\n~s';
+    private const REGEXP_COMMENT_LINE_START = '~^\s*\*\s?~';
+    private const REGEXP_END_OF_COMMENT     = '~\n\s*\*/\s*~s';
+    private const REGEXP_TAG_TYPE_VALUE     = '/^@([A-z0-9]+)\s+(.+?)$/';
 
-    protected $paragraphs = [];
-    protected $currentParagraph;
+    protected MetaDataMethod $meta;
+    protected MetaDataTagSet $tags;
+    protected ?MetaDataTagParser $currentTag = null;
 
-    /** @var MetaDataMethod */
-    protected $meta;
-
-    /** @var MetaDataTagParser|null */
-    protected $currentTag;
-
-    /** @var MetaDataTagSet */
-    protected $tags;
+    /** @var string[] */
+    protected array $paragraphs = [];
+    protected ?string $currentParagraph = null;
 
     protected function __construct(MetaDataMethod $meta)
     {
@@ -34,35 +32,41 @@ class MethodCommentParser
         $this->tags = new MetaDataTagSet();
     }
 
-    public function getTitle()
+    public function getTitle(): ?string
     {
         return $this->meta->title;
     }
 
-    public function getParams()
+    /**
+     * @return MetaDataParameter[]
+     */
+    public function getParams(): array
     {
         return $this->getTags()->getParams();
     }
 
-    public function getResultType()
+    public function getResultType(): ?string
     {
         return $this->getTags()->getReturnType();
     }
 
-    public function getDescription()
+    public function getDescription(): string
     {
         return implode("\n", $this->paragraphs);
     }
 
-    public function getTags()
+    public function getTags(): MetaDataTagSet
     {
         return $this->tags;
     }
 
-    protected function parseLine($line)
+    protected function parseLine(string $line): void
     {
         // Strip * at line start
         $line = preg_replace(self::REGEXP_COMMENT_LINE_START, '', $line);
+        if (! is_string($line)) {
+            throw new RuntimeException("Invalid comment line: $line");
+        }
         $line = trim($line);
         if (preg_match(self::REGEXP_TAG_TYPE_VALUE, $line, $match)) {
             $this->finishCurrentObjects();
@@ -75,14 +79,14 @@ class MethodCommentParser
             return;
         }
 
-        $this->eventuallyFinishCurrentTag();
+        $this->finishCurrentTag();
         $this->appendToParagraph($line);
     }
 
-    protected function appendToParagraph($line)
+    protected function appendToParagraph(string $line): void
     {
         if (trim($line) === '') {
-            $this->eventuallyFinishCurrentLine();
+            $this->finishCurrentLine();
             return;
         }
 
@@ -98,13 +102,13 @@ class MethodCommentParser
         }
     }
 
-    protected function finishCurrentObjects()
+    protected function finishCurrentObjects(): void
     {
-        $this->eventuallyFinishCurrentTag();
-        $this->eventuallyFinishCurrentLine();
+        $this->finishCurrentTag();
+        $this->finishCurrentLine();
     }
 
-    protected function eventuallyFinishCurrentTag()
+    protected function finishCurrentTag(): void
     {
         if ($this->currentTag) {
             $this->tags->add($this->currentTag->getTag());
@@ -112,7 +116,7 @@ class MethodCommentParser
         }
     }
 
-    protected function eventuallyFinishCurrentLine()
+    protected function finishCurrentLine(): void
     {
         if ($this->currentParagraph !== null) {
             unset($this->currentParagraph);
@@ -120,7 +124,7 @@ class MethodCommentParser
         }
     }
 
-    protected function parse($plain)
+    protected function parse(string $plain): void
     {
         foreach (explode("\n", $plain) as $line) {
             $this->parseLine($line);
@@ -128,11 +132,11 @@ class MethodCommentParser
         $this->finishCurrentObjects();
     }
 
-    public static function parseMethod($methodName, $methodType, $raw)
+    public static function parseMethod(string $methodName, string $methodType, string $raw): MetaDataMethod
     {
         $meta = new MetaDataMethod($methodName, $methodType);
-        $self = new static($meta);
-        $plain = (string) $raw;
+        $self = new MethodCommentParser($meta);
+        $plain = $raw;
         static::stripStartOfComment($plain);
         static::stripEndOfComment($plain);
         $self->parse($plain);
@@ -143,20 +147,16 @@ class MethodCommentParser
 
     /**
      * Removes comment start -> /**
-     *
-     * @param $string
      */
-    protected static function stripStartOfComment(&$string)
+    protected static function stripStartOfComment(string &$string): void
     {
         $string = preg_replace(self::REGEXP_START_OF_COMMENT, '', $string);
     }
 
     /**
      * Removes comment end ->  * /
-     *
-     * @param $string
      */
-    protected static function stripEndOfComment(&$string)
+    protected static function stripEndOfComment(string &$string): void
     {
         $string = preg_replace(self::REGEXP_END_OF_COMMENT, "\n", $string);
     }

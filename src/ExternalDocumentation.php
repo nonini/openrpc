@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -14,23 +14,16 @@ class ExternalDocumentation implements JsonSerializable
     /**
      * REQUIRED. The URL for the target documentation. Value MUST be in the
      * format of a URL.
-     *
-     * @var string
      */
-    public $url;
+    public string $url;
 
     /**
      * A verbose explanation of the target documentation. GitHub Flavored Markdown
      * syntax MAY be used for rich text representation.
-     *
-     * @var string|null
      */
-    public $description;
+    public ?string $description;
 
-    /**
-     * @param $url
-     */
-    public function __construct($url)
+    public function __construct(string $url)
     {
         $this->url = $url;
     }

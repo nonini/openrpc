@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -13,34 +13,22 @@ class Contact implements JsonSerializable
 
     /**
      * The identifying name of the contact person/organization
-     *
-     * @var string|null
      */
-    public $name;
+    public ?string $name;
 
     /**
      * The URL pointing to the contact information. MUST be in the format of a
      * URL.
-     *
-     * @var string|null
      */
-    public $url;
+    public ?string $url;
 
     /**
      * The email address of the contact person/organization. MUST be in the
      * format of an email address.
-     *
-     * @var string|null
      */
-    public $email;
+    public ?string $email;
 
-    /**
-     * Contact constructor.
-     * @param string|null $name
-     * @param string|null $url
-     * @param string|null $email
-     */
-    public function __construct($name = null, $url = null, $email = null)
+    public function __construct(?string $name = null, ?string $url = null, ?string $email = null)
     {
         $this->name = $name;
         $this->url = $url;

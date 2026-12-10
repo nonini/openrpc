@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -18,18 +18,14 @@ class OpenRpcDocument implements JsonSerializable
      * Specification version that the OpenRPC document uses. The openrpc field
      * SHOULD be used by tooling specifications and clients to interpret the
      * OpenRPC document. This is not related to the API info.version string.
-     *
-     * @var string
      */
-    public $openrpc;
+    public string $openrpc;
 
     /**
      * REQUIRED. Provides metadata about the API. The metadata MAY be used by
      * tooling as required.
-     *
-     * @var Info
      */
-    public $info;
+    public Info $info;
 
     /**
      * An array of Server Objects, which provide connectivity information to a
@@ -39,7 +35,7 @@ class OpenRpcDocument implements JsonSerializable
      *
      * @var Server[]|null
      */
-    public $servers;
+    public ?array $servers = null;
 
     /**
      * REQUIRED. The available methods for the API. While it is required, the
@@ -47,27 +43,19 @@ class OpenRpcDocument implements JsonSerializable
      *
      * @var Method[]|Reference[]
      */
-    public $methods = [];
+    public array $methods = [];
 
     /**
      * An element to hold various schemas for the specification
-     *
-     * @var Components|null
      */
-    public $components;
+    public ?Components $components = null;
 
     /**
      * Additional external documentation
-     *
-     * @var ExternalDocumentation|null
      */
-    public $externalDocs;
+    public ?ExternalDocumentation $externalDocs = null;
 
-    /**
-     * @param string $openRpcVersion
-     * @param Info $info
-     */
-    public function __construct($openRpcVersion, Info $info)
+    public function __construct(string $openRpcVersion, Info $info)
     {
         $this->openrpc = $openRpcVersion;
         $this->info = $info;

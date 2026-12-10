@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -13,23 +13,15 @@ class License implements JsonSerializable
 
     /**
      * REQUIRED. The license name used for the API.
-     *
-     * @var string
      */
-    public $name;
+    public string $name;
 
     /**
      * A URL to the license used for the API. MUST be in the format of a URL.
-     *
-     * @var string|null
      */
-    public $url;
+    public ?string $url;
 
-    /**
-     * @param string $name
-     * @param string|null $url
-     */
-    public function __construct($name, $url = null)
+    public function __construct(string $name, ?string $url = null)
     {
         $this->name = $name;
         $this->url = $url;

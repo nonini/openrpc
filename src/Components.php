@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -20,44 +20,44 @@ class Components implements JsonSerializable
     /**
      * An object to hold reusable Content Descriptor Objects
      *
-     * @var ContentDescriptor[] Map[string, Content Descriptor Object]
+     * @var array<string,ContentDescriptor>
      */
-    public $contentDescriptors;
+    public array $contentDescriptors = [];
 
     /**
      * An object to hold reusable Schema Objects
      *
-     * @var SchemaObject[] Map[string, Schema Object]
+     * @var array<string, SchemaObject>
      */
-    public $schemas;
+    public array $schemas = [];
 
     /**
      * An object to hold reusable Example Objects
      *
-     * @var Example[] Map[string, Example Object]
+     * @var array<string, Example>
      */
-    public $examples;
+    public array $examples = [];
 
     /**
      * An object to hold reusable Link Objects
      *
-     * @var Link[] Map[string, Link Object]
+     * @var array<string, Link>
      */
-    public $links;
+    public array $links = [];
 
     /**
      * An object to hold reusable Error Objects
      *
-     * @var Error[] Map[string, Error Object]
+     * @var array<string, Error>
      */
-    public $errors;
+    public array $errors = [];
 
     /**
      * An object to hold reusable Example Pairing Objects
      *
-     * @var ExamplePairing[] Map[string, Example Pairing Object]
+     * @var array<string, ExamplePairing>
      */
-    public $examplePairingObjects;
+    public array $examplePairingObjects = [];
 
     /**
      * An object to hold reusable Tag Objects

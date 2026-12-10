@@ -1,8 +1,9 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
+use stdClass;
 
 /**
  * A simple object to allow referencing other components in the specification,
@@ -14,19 +15,15 @@ use JsonSerializable;
 class Reference implements JsonSerializable
 {
     /** @var string REQUIRED. The reference string */
-    public $ref;
+    public string $ref;
 
-    /**
-     * @param string $ref
-     */
-    public function __construct($ref)
+    public function __construct(string $ref)
     {
         $this->ref = $ref;
     }
 
-    #[\ReturnTypeWillChange]
-    public function jsonSerialize()
+    public function jsonSerialize(): stdClass
     {
-       return (object) ['$ref' => $this->ref];
+        return (object) ['$ref' => $this->ref];
     }
 }

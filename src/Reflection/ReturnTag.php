@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc\Reflection;
+namespace nonini\OpenRpc\Reflection;
 
 class ReturnTag extends TypeDescriptionTag
 {

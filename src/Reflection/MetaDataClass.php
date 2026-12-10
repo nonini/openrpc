@@ -1,29 +1,28 @@
 <?php
 
-namespace gipfl\OpenRpc\Reflection;
+namespace nonini\OpenRpc\Reflection;
 
 use InvalidArgumentException;
 use ReflectionClass;
 use ReflectionException;
+
 use function lcfirst;
 use function preg_match;
 
 class MetaDataClass
 {
     /** @var MetaDataMethod[] */
-    public $methods = [];
+    public array $methods = [];
 
-    /** @var string|null */
-    public $error;
+    public ?string $error;
 
     /**
-     * @param string $class
+     * @param class-string $class
      * @throws ReflectionException
-     * @return static
      */
-    public static function analyze($class)
+    public static function analyze(string $class): MetaDataClass
     {
-        $info = new static();
+        $info = new MetaDataClass();
 
         $ref = new ReflectionClass($class);
 
@@ -33,17 +32,21 @@ class MetaDataClass
                 continue;
             }
 
+            $comment = $method->getDocComment();
+            if ($comment === false) {
+                $comment = '';
+            }
             $info->addMethod(MethodCommentParser::parseMethod(
                 $match[1],
                 lcfirst($match[2]),
-                $method->getDocComment()
+                $comment
             ));
         }
 
         return $info;
     }
 
-    public function addMethod(MetaDataMethod $method)
+    public function addMethod(MetaDataMethod $method): void
     {
         $name = $method->name;
         if (isset($this->methods[$name])) {
@@ -56,16 +59,12 @@ class MetaDataClass
     /**
      * @return MetaDataMethod[]
      */
-    public function getMethods()
+    public function getMethods(): array
     {
         return $this->methods;
     }
 
-    /**
-     * @param $name
-     * @return MetaDataMethod
-     */
-    public function getMethod($name)
+    public function getMethod(string $name): MetaDataMethod
     {
         if (isset($this->methods[$name])) {
             return $this->methods[$name];

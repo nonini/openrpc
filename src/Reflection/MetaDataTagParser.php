@@ -1,28 +1,27 @@
 <?php
 
-namespace gipfl\OpenRpc\Reflection;
+namespace nonini\OpenRpc\Reflection;
 
 class MetaDataTagParser
 {
-    const DEFAULT_TAG_TYPE = Tag::class;
+    protected const DEFAULT_TAG_TYPE = Tag::class;
 
-    const SPECIAL_TAGS = [
+    protected const SPECIAL_TAGS = [
         'param'  => ParamTag::class,
         'throws' => ThrowsTag::class,
         'return' => ReturnTag::class,
     ];
 
-    protected $tagType;
+    protected string $tagType;
+    protected string $string;
 
-    protected $string;
-
-    public function __construct($tagType, $string)
+    public function __construct(string $tagType, string $string)
     {
         $this->tagType = $tagType;
         $this->string = $string;
     }
 
-    public function getTag()
+    public function getTag(): Tag
     {
         $type = $this->getTagType();
         $tags = static::SPECIAL_TAGS;
@@ -35,23 +34,17 @@ class MetaDataTagParser
         return new $class($type, $this->getString());
     }
 
-    /**
-     * @return string
-     */
-    public function getTagType()
+    public function getTagType(): string
     {
         return $this->tagType;
     }
 
-    /**
-     * @return string
-     */
-    public function getString()
+    public function getString(): string
     {
         return $this->string;
     }
 
-    public function appendValueString($string)
+    public function appendValueString(string $string): self
     {
         $this->string .= $string;
 

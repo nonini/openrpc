@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -13,10 +13,8 @@ class Server implements JsonSerializable
 
     /**
      * REQUIRED. A name to be used as the canonical name for the server.
-     *
-     * @var string
      */
-    public $name;
+    public string $name;
 
     /**
      * REQUIRED. A URL to the target host. This URL supports Server Variables and
@@ -37,36 +35,32 @@ class Server implements JsonSerializable
      *
      * @var string RuntimeExpression
      */
-    public $url;
+    public string $url;
 
     /**
      * A short summary of what the server is.
-     *
-     * @var string|null
      */
-    public $summary;
+    public ?string $summary = null;
 
     /**
      * An optional string describing the host designated by the URL. GitHub
      * Flavored Markdown syntax MAY be used for rich text representation.
-     *
-     * @var string|null
      */
-    public $description;
+    public ?string $description = null;
 
     /**
      * A map between a variable name and its value. The value is passed into
      * the Runtime Expression to produce a server URL.
      *
-     * @var ServerVariable Map[string, Server Variable Object]
+     * @var ServerVariable[] Map[string, Server Variable Object]
      */
-    public $variables;
+    public array $variables = [];
 
     /**
      * @param string $name
      * @param string $url
      */
-    public function __construct($name, $url)
+    public function __construct(string $name, string $url)
     {
         $this->name = $name;
         $this->url = $url;

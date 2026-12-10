@@ -1,29 +1,25 @@
 <?php
 
-namespace gipfl\OpenRpc\Reflection;
+namespace nonini\OpenRpc\Reflection;
 
 class MetaDataTagSet
 {
     /** @var Tag[] */
-    protected $tags;
+    protected array $tags;
 
     public function __construct()
     {
         $this->tags = [];
     }
 
-    public function add(Tag $tag)
+    public function add(Tag $tag): void
     {
         $this->tags[] = $tag;
     }
 
-    /**
-     * @param string $type
-     * @return static
-     */
-    public function byType($type)
+    public function byType(string $type): MetaDataTagSet
     {
-        $set = new static();
+        $set = new MetaDataTagSet();
         foreach ($this->tags as $tag) {
             if ($tag->tagType === $type) {
                 $set->add($tag);
@@ -36,7 +32,7 @@ class MetaDataTagSet
     /**
      * @return MetaDataParameter[]
      */
-    public function getParams()
+    public function getParams(): array
     {
         $result = [];
         foreach ($this->byType('param')->getTags() as $tag) {
@@ -48,10 +44,7 @@ class MetaDataTagSet
         return $result;
     }
 
-    /**
-     * @return string|null
-     */
-    public function getReturnType()
+    public function getReturnType(): ?string
     {
         foreach ($this->byType('return')->getTags() as $tag) {
             assert($tag instanceof ReturnTag);
@@ -62,7 +55,10 @@ class MetaDataTagSet
         return null;
     }
 
-    public function getTags()
+    /**
+     * @return Tag[]
+     */
+    public function getTags(): array
     {
         return $this->tags;
     }

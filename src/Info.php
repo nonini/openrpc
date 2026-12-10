@@ -1,6 +1,6 @@
 <?php
 
-namespace gipfl\OpenRpc;
+namespace nonini\OpenRpc;
 
 use JsonSerializable;
 
@@ -15,53 +15,36 @@ class Info implements JsonSerializable
 
     /**
      * REQUIRED. The title of the application
-     *
-     * @var string
      */
-    public $title;
+    public string $title;
     /**
      * A verbose description of the application. GitHub Flavored Markdown syntax
      * MAY be used for rich text representation.
-     *
-     * @var string|null
      */
-    public $description;
+    public ?string $description = null;
 
     /**
      * A URL to the Terms of Service for the API. MUST be in the format of a URL
-     *
-     * @var string|null
      */
-    public $termsOfService;
+    public ?string $termsOfService = null;
 
     /**
      * The contact information for the exposed API
-     *
-     * @var Contact|null
      */
-    public $contact;
+    public ?Contact $contact = null;
 
     /**
-     * 	The license information for the exposed API
-     *
-     * @var License|null
+     * The license information for the exposed API
      */
-    public $license;
+    public ?License $license = null;
 
     /**
      * REQUIRED. The version of the OpenRPC document (which is distinct from the
      * OpenRPC Specification version or the API implementation version)
-     *
-     * @var string
      */
-    public $version;
+    public string $version;
 
-    /**
-     * Info constructor.
-     * @param string $title
-     * @param string $version
-     */
-    public function __construct($title, $version)
+    public function __construct(string $title, string $version)
     {
         $this->title = $title;
         $this->version = $version;
